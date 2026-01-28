@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        height: 100vh;
+        background: linear-gradient(to bottom, #ffe6eb, #fff5f7);
+        font-family: 'Segoe Script', cursive;
+    }
+
+    /* Falling Hearts */
+    .heart {
+        position: absolute;
+        top: -10px;
+        color: rgba(255, 105, 180, 0.6);
+        animation: fall linear infinite;
+        font-size: 14px;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* Center Text */
+    .center-text {
+        position: absolute;
+        top: 35%;
+        width: 100%;
+        text-align: center;
+        font-size: 64px;
+        color: #ff4f81;
+        animation: bloom 3s ease-in-out forwards;
+    }
+
+    @keyframes bloom {
+        0% { transform: scale(0.2); opacity: 0; }
+        60% { transform: scale(1.1); opacity: 1; }
+        100% { transform: scale(1); }
+    }
+
+    /* Notebook Scene */
+    .notebook-container {
+        position: absolute;
+        bottom: -400px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        animation: rise 4s ease-in-out forwards;
+        animation-delay: 4s;
+    }
+
+    @keyframes rise {
+        to { bottom: 40px; }
+    }
+
+    .hand {
+        width: 300px;
+        height: 400px;
+        background: #f3c6a8;
+        border-radius: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .notebook {
+        width: 220px;
+        height: 260px;
+        background: #fffaf3;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        padding: 20px;
+        font-size: 18px;
+        color: #444;
+    }
+
+    .notebook textarea {
+        width: 100%;
+        height: 100%;
+        border: none;
+        outline: none;
+        resize: none;
+        background: transparent;
+        font-family: 'Segoe Script', cursive;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Hearts -->
+<script>
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+        heart.style.fontSize = (10 + Math.random() * 10) + "px";
+        document.body.appendChild(heart);
+    }
+</script>
+
+<!-- Text -->
+<div class="center-text">Happy Birthday 🌸</div>
+
+<!-- Notebook -->
+<div class="notebook-container">
+    <div class="hand">
+        <div class="notebook">
+            <textarea placeholder="Write your message here... 💖"></textarea>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
